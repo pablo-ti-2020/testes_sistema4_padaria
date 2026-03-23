@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<title>Pão Nosso - Sistema QA</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial;
+  background: #2b2b2b;
+}
+
+/* CONTAINER */
+.container {
+  width: 1000px;
+  margin: 30px auto;
+  background: #e8b77c;
+  padding: 20px;
+  border-radius: 10px;
+}
+
+/* TITULO */
+h1, h2, h3 {
+  margin-top: 0;
+}
+
+/* SPLIT */
+.split {
+  display: flex;
+  gap: 20px;
+}
+
+/* BOX */
+.box {
+  flex: 1;
+  background: #f4d1a3;
+  padding: 20px;
+  border-radius: 10px;
+}
+
+/* BOTÕES */
+button {
+  background: #6b3f1d;
+  color: white;
+  border: none;
+  padding: 10px;
+  cursor: pointer;
+  margin-top: 10px;
+}
+
+/* INPUT */
+input {
+  width: 100%;
+  padding: 10px;
+  margin: 8px 0;
+}
+
+/* MODAL */
+.modal {
+  position: fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  display:none;
+  justify-content:center;
+  align-items:center;
+  background: rgba(0,0,0,0.7);
+}
+
+.modal-content {
+  background:white;
+  padding:25px;
+  width:350px;
+  border-radius:10px;
+}
+
+/* DASHBOARD */
+.topbar {
+  display:flex;
+  justify-content:space-between;
+  margin-bottom:20px;
+}
+
+.grid {
+  display:flex;
+  gap:15px;
+}
+
+.card {
+  background:white;
+  padding:15px;
+  border-radius:10px;
+  width:200px;
+  text-align:center;
+}
+
+/* PRODUTOS */
+.prod-grid {
+  display:flex;
+  gap:15px;
+}
+
+.prod {
+  background:white;
+  padding:10px;
+  border-radius:10px;
+  width:180px;
+}
+
+/* PERFIL */
+.menu {
+  width:200px;
+}
+
+.menu button {
+  display:block;
+  width:100%;
+}
+
+/* RELATORIO */
+.relatorio {
+  display:flex;
+  gap:20px;
+}
+
+.col {
+  background:#ddd;
+  padding:10px;
+  width:200px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- INICIO -->
+<div id="inicio" class="container">
+  <h1>🍞 Pão Nosso</h1>
+
+  <div class="split">
+    <div class="box">
+      <h3>Já sou cadastrado</h3>
+      <p>Se você já possui uma conta, clique abaixo para acessar o sistema.</p>
+      <button onclick="abrir('loginModal')">Entrar</button>
+    </div>
+
+    <div class="box">
+      <h3>Não tenho conta</h3>
+      <p>Crie sua conta para acessar pedidos, histórico e funcionalidades do sistema.</p>
+      <button onclick="abrir('cadastroModal')">Criar conta</button>
+    </div>
+  </div>
+</div>
+
+<!-- LOGIN -->
+<div id="loginModal" class="modal">
+  <div class="modal-content">
+    <h3>Entrar</h3>
+    <p>Digite seu email e senha cadastrados.</p>
+
+    <input id="loginEmail" placeholder="Email">
+    <input id="loginSenha" type="password" placeholder="Senha">
+
+    <button onclick="login()">Entrar</button>
+    <button onclick="abrir('recoverModal')">Recuperar senha</button>
+    <button onclick="fecharModais()">Voltar</button>
+  </div>
+</div>
+
+<!-- CADASTRO -->
+<div id="cadastroModal" class="modal">
+  <div class="modal-content">
+    <h3>Criar Conta</h3>
+
+    <p>Preencha seus dados abaixo. Essas informações serão usadas para login e recuperação de senha.</p>
+
+    <input id="nome" placeholder="Nome completo">
+    <input id="email" placeholder="Email válido">
+    <input id="senha" type="password" placeholder="Crie uma senha segura">
+
+    <p><b>Segurança:</b> Crie uma pergunta e resposta secreta para recuperar sua conta futuramente.</p>
+
+    <input id="pergunta" placeholder="Ex: Nome do seu primeiro pet">
+    <input id="resposta" placeholder="Resposta secreta">
+
+    <button onclick="criarConta()">Criar conta</button>
+    <button onclick="fecharModais()">Voltar</button>
+  </div>
+</div>
+
+<!-- RECUPERAR -->
+<div id="recoverModal" class="modal">
+  <div class="modal-content">
+    <h3>Recuperar senha</h3>
+
+    <p>Informe seu email para visualizar sua pergunta secreta.</p>
+
+    <input id="recEmail" placeholder="Email">
+    <button onclick="buscar()">Ver pergunta</button>
+
+    <p id="perguntaUser"></p>
+
+    <p>Responda corretamente para recuperar sua senha.</p>
+
+    <input id="recResposta" placeholder="Resposta secreta">
+    <button onclick="validar()">Recuperar senha</button>
+
+    <button onclick="voltarLogin()">Voltar</button>
+  </div>
+</div>
+
+<!-- DASHBOARD -->
+<div id="dashboard" class="container" style="display:none;">
+  <div class="topbar">
+    <h2>🏠 Dashboard</h2>
+    <button onclick="logout()">Sair</button>
+  </div>
+
+  <p>Bem-vindo ao sistema da padaria. Aqui você pode acessar lojas, pedidos e seu perfil.</p>
+
+  <div class="grid">
+    <div class="card">
+      <h3>🍞 Ver Padaria</h3>
+      <p>Explore produtos disponíveis.</p>
+      <button onclick="abrirLoja()">Acessar</button>
+    </div>
+
+    <div class="card">
+      <h3>👤 Perfil</h3>
+      <p>Gerencie seus dados.</p>
+      <button onclick="abrirPerfil()">Abrir</button>
+    </div>
+
+    <div class="card">
+      <h3>📊 Relatórios</h3>
+      <p>Visualize dados financeiros.</p>
+      <button onclick="abrirRelatorio()">Ver</button>
+    </div>
+  </div>
+</div>
+
+<!-- LOJA -->
+<div id="loja" class="container" style="display:none;">
+  <h2>🍞 Padaria Pão Nosso</h2>
+  <p>Selecione produtos e clique em comprar.</p>
+
+  <div class="prod-grid">
+    <div class="prod">
+      <h4>Pão</h4>
+      <p>R$ 2,50</p>
+      <button onclick="comprar('Pão')">Comprar</button>
+    </div>
+
+    <div class="prod">
+      <h4>Bolo</h4>
+      <p>R$ 10,00</p>
+      <button onclick="comprar('Bolo')">Comprar</button>
+    </div>
+
+    <div class="prod">
+      <h4>Pizza</h4>
+      <p>R$ 30,00</p>
+      <button onclick="comprar('Pizza')">Comprar</button>
+    </div>
+  </div>
+
+  <button onclick="voltarDashboard()">Voltar</button>
+</div>
+
+<!-- PERFIL -->
+<div id="perfil" class="container" style="display:none;">
+  <div class="split">
+    <div class="menu">
+      <button>Pagamento</button>
+      <button>Cupons</button>
+      <button>Endereços</button>
+    </div>
+
+    <div>
+      <h3>Dados do usuário</h3>
+      <p id="userInfo"></p>
+    </div>
+  </div>
+
+  <button onclick="voltarDashboard()">Voltar</button>
+</div>
+
+<!-- RELATORIO -->
+<div id="relatorio" class="container" style="display:none;">
+  <h2>📊 Relatórios</h2>
+
+  <div class="relatorio">
+    <div class="col">
+      <p>Pães: R$ 1200</p>
+      <p>Bolos: R$ 700</p>
+      <p>Total: R$ 1900</p>
+    </div>
+
+    <div class="col"></div>
+    <div class="col"></div>
+  </div>
+
+  <button onclick="voltarDashboard()">Voltar</button>
+</div>
+
+<script>
+let users = [];
+let userLogado = null;
+let temp = null;
+
+/* MODAIS */
+function abrir(id){ document.getElementById(id).style.display="flex"; }
+function fecharModais(){ document.querySelectorAll('.modal').forEach(m=>m.style.display="none"); }
+
+/* CADASTRO */
+function criarConta(){
+  users.push({
+    nome:nome.value,
+    email:email.value,
+    senha:senha.value,
+    pergunta:pergunta.value,
+    resposta:resposta.value
+  });
+  fecharModais();
+}
+
+/* LOGIN */
+function login(){
+  const user = users.find(u=>u.email===loginEmail.value && u.senha===loginSenha.value);
+  if(user){
+    userLogado=user;
+    fecharModais();
+    inicio.style.display="none";
+    dashboard.style.display="block";
+  }
+}
+
+/* RECUPERAR */
+function buscar(){
+  temp = users.find(u=>u.email===recEmail.value);
+  if(temp) perguntaUser.innerText=temp.pergunta;
+}
+
+function validar(){
+  if(temp && temp.resposta===recResposta.value){
+    alert("Senha: "+temp.senha);
+  }
+}
+
+function voltarLogin(){
+  fecharModais();
+  abrir('loginModal');
+}
+
+/* NAVEGAÇÃO */
+function abrirLoja(){ dashboard.style.display="none"; loja.style.display="block"; }
+function abrirPerfil(){
+  dashboard.style.display="none";
+  perfil.style.display="block";
+  userInfo.innerText = userLogado.nome + " - " + userLogado.email;
+}
+function abrirRelatorio(){ dashboard.style.display="none"; relatorio.style.display="block"; }
+
+function voltarDashboard(){
+  loja.style.display="none";
+  perfil.style.display="none";
+  relatorio.style.display="none";
+  dashboard.style.display="block";
+}
+
+/* COMPRA */
+function comprar(prod){
+  alert("Você comprou: " + prod);
+}
+
+/* LOGOUT */
+function logout(){
+  dashboard.style.display="none";
+  inicio.style.display="block";
+}
+</script>
+
+</body>
+</html>
